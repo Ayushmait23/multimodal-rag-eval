@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multimodal-rag-eval"
+version = "0.1.0"
+description = "End-to-end Multi-Modal RAG System with Automated Evaluation for complex PDFs."
+requires-python = ">=3.11"
+dependencies = [
+    # Core & Vision
+    "torch>=2.3.0",
+    "transformers>=4.45.0",
+    "pillow>=10.4.0",
+    "pymupdf>=1.24.0",
+    "colpali-engine>=0.3.0",
+    "open-clip-torch>=2.26.0",
+    "fastembed>=0.3.6",
+    # Vector DB & Orchestration
+    "qdrant-client>=1.11.0",
+    "langgraph>=0.2.0",
+    "langchain-core>=0.3.0",
+    "openai>=1.45.0",
+    # Eval & Tracking
+    "ragas>=0.2.0",
+    "datasets>=2.20.0",
+    "wandb>=0.18.0",
+    # Serving & UI
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "python-multipart>=0.0.9",
+    "streamlit>=1.38.0",
+    # Config
+    "pydantic-settings>=2.5.0",
+    "pyyaml>=6.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.6.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

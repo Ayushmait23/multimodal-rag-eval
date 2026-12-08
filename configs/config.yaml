@@ -1,0 +1,35 @@
+project:
+  name: "multimodal-rag-eval"
+  environment: "development"
+
+paths:
+  raw_pdfs_dir: "data/raw_pdfs"
+  processed_images_dir: "data/processed_images"
+
+ingestion:
+  dpi: 200
+  image_format: "png"
+
+vision:
+  # Supported backends: "colpali" (GPU recommended) | "openclip" (CPU/low-VRAM fallback)
+  vision_backend: "colpali"
+  colpali_model: "vidore/colpali-v1.2"
+  openclip_model: "ViT-B-32"
+  openclip_pretrained: "laion2b_s34b_b79k"
+  device: "auto" # "auto" | "cuda" | "mps" | "cpu"
+
+retrieval:
+  collection_name: "multimodal_documents"
+  top_k: 5
+  sparse_model: "Qdrant/bm25"
+
+generation:
+  vlm_model: "gpt-4o"
+  temperature: 0.0
+  max_tokens: 1024
+
+evaluation:
+  wandb_project: "multimodal-rag-eval"
+  ci_thresholds:
+    min_faithfulness: 0.85
+    min_context_precision: 0.80
